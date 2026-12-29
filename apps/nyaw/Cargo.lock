@@ -6984,6 +6984,7 @@ dependencies = [
  "settings",
  "ttf-parser",
  "ui",
+ "updater",
  "zip",
 ]
 
@@ -7136,6 +7137,7 @@ dependencies = [
  "logger",
  "preferences",
  "ui",
+ "updater",
 ]
 
 [[package]]
