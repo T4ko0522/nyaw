@@ -8,7 +8,7 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      nyaw = import ./package.nix {
+      nyaw = import ./nix/package.nix {
         inherit (pkgs) lib rustPlatform stdenv;
 
         nativeBuildInputs = with pkgs; [
@@ -60,5 +60,7 @@
         inherit nyaw;
         default = nyaw;
       };
+
+      homeManagerModules.default = import ./nix/home-manager.nix { inherit nyaw; };
     };
 }

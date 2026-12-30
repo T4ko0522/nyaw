@@ -9,26 +9,26 @@
   steamAudio,
 }:
 let
-  manifest = builtins.fromTOML (builtins.readFile ./apps/nyaw/Cargo.toml);
+  manifest = builtins.fromTOML (builtins.readFile ../apps/nyaw/Cargo.toml);
 in
 rustPlatform.buildRustPackage {
   pname = manifest.package.name;
   inherit (manifest.workspace.package) version;
 
   src = lib.fileset.toSource {
-    root = ./.;
+    root = ../.;
     fileset = lib.fileset.unions [
-      ./.cargo
-      ./apps/nyaw
-      ./assets
-      ./locales
-      ./packages/libpanther
-      ./LICENSE-BRAND
+      ../.cargo
+      ../apps/nyaw
+      ../assets
+      ../locales
+      ../packages/libpanther
+      ../LICENSE-BRAND
     ];
   };
   cargoRoot = "apps/nyaw";
   buildAndTestSubdir = "apps/nyaw";
-  cargoLock.lockFile = ./apps/nyaw/Cargo.lock;
+  cargoLock.lockFile = ../apps/nyaw/Cargo.lock;
   cargoBuildFlags = [ "--bin=nyaw" ];
   cargoTestFlags = [ "--bin=nyaw" ];
 
